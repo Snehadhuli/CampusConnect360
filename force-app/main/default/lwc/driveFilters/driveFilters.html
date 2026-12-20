@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Drive Filters" icon-name="utility:filterList">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-combobox
+                label="Programme"
+                value={selectedProgramme}
+                options={programmeOptions}
+                onchange={handleProgrammeChange}>
+            </lightning-combobox>
+
+            <lightning-input
+                class="slds-m-top_small"
+                type="number"
+                step="0.1"
+                min="0"
+                max="10"
+                label="Minimum CGPA"
+                value={minCgpa}
+                onchange={handleCgpaChange}>
+            </lightning-input>
+
+            <div class="slds-m-top_medium slds-grid slds-gutters_x-small">
+                <div class="slds-col">
+                    <lightning-button
+                        variant="brand"
+                        label="Apply Filters"
+                        onclick={publishFilters}
+                        stretch>
+                    </lightning-button>
+                </div>
+                <div class="slds-col">
+                    <lightning-button
+                        label="Reset"
+                        onclick={resetFilters}
+                        stretch>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

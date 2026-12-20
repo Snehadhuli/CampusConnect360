@@ -1,0 +1,51 @@
+<template>
+    <lightning-card title="Eligible Students — Drive Board" icon-name="standard:people">
+        <div slot="actions">
+            <lightning-button
+                variant="brand"
+                label={shortlistButtonLabel}
+                disabled={isShortlistDisabled}
+                onclick={handleShortlistSelected}>
+            </lightning-button>
+        </div>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <!-- Loading State -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-vertical_large">
+                    <lightning-spinner alternative-text="Loading eligible students..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span>Unable to load eligible students. Check object/field permissions (WITH USER_MODE).</span>
+                </div>
+            </template>
+
+            <!-- Empty State -->
+            <template if:true={showEmptyState}>
+                <div class="slds-text-align_center slds-p-vertical_large slds-text-color_weak">
+                    <p class="slds-text-heading_small">No matching eligible students</p>
+                    <p class="slds-text-body_small slds-m-top_x-small">Adjust the Drive Filters to broaden your search.</p>
+                </div>
+            </template>
+
+            <!-- Cards Grid (Responsive Desktop & Mobile) -->
+            <template if:true={filteredStudents.length}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={filteredStudents} for:item="stud">
+                        <div key={stud.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+                            <c-student-card
+                                student={stud}
+                                selected={stud.isSelected}
+                                onshortlisttoggle={handleShortlistToggle}>
+                            </c-student-card>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

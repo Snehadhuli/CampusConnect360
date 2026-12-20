@@ -1,0 +1,24 @@
+.card-container {
+    border-radius: 0.5rem;
+}
+
+.cgpa-badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.cgpa-green {
+    background-color: #2e844a;
+}
+
+.cgpa-amber {
+    background-color: #fe9339;
+}
+
+.cgpa-grey {
+    background-color: #706e6b;
+}
