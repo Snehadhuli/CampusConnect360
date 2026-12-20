@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <buckets>
+        <bucketType>number</bucketType>
+        <developerName>BucketField_95741048</developerName>
+        <masterLabel>Days Waiting Bucket</masterLabel>
+        <nullTreatment>z</nullTreatment>
+        <sourceColumnName>Application__c.Application_Documents__r$Days_Waiting__c</sourceColumnName>
+        <useOther>false</useOther>
+        <values>
+            <sourceValues>
+                <to>2</to>
+            </sourceValues>
+            <value>Days Waiting Bucket to 0–2 Days</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>2</from>
+                <to>5</to>
+            </sourceValues>
+            <value>Days Waiting Bucket to 3–5 Days</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>5</from>
+            </sourceValues>
+            <value>Days Waiting Bucket to Over 5 Days</value>
+        </values>
+    </buckets>
+    <columns>
+        <field>Application__c$Name</field>
+    </columns>
+    <columns>
+        <field>Application__c.Application_Documents__r$Name</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Application__c.Application_Documents__r$Days_Waiting__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Application__c.Application_Documents__r$Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Pending</value>
+        </criteriaItems>
+        <language>en_US</language>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>BucketField_95741048</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Copy of R3 Pending Documents</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Applications_with_Application_Documents__c</reportType>
+    <scope>user</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Application__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
