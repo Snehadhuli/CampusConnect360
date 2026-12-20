@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_03_Interview_Scores_And_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT($Permission.Bypass_Validation),
+    OR(
+        Communication_Score__c &lt; 0, Communication_Score__c &gt; 10,
+        Subject_Score__c &lt; 0, Subject_Score__c &gt; 10,
+        Attitude_Score__c &lt; 0, Attitude_Score__c &gt; 10,
+        AND(
+            ISNEW(),
+            Interview_Date_Time__c &lt; NOW()
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Interview_Date_Time__c</errorDisplayField>
+    <errorMessage>Each interview score must be between 0 and 10, and Interview Date/Time cannot be in the past when creating an interview.</errorMessage>
+</ValidationRule>

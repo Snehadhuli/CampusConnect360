@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Merit_Score__c</fullName>
+    <externalId>false</externalId>
+    <formula>(0.6 * BLANKVALUE(Entrance_Score__c, 0)) + (0.4 * (BLANKVALUE(Qualifying_Exam_Percentage__c, 0) * 100))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Weighted composite score calculated as 60% Entrance Score plus 40% Qualifying Exam Percentage.</inlineHelpText>
+    <label>Merit Score</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

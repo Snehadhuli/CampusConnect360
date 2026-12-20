@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applicants__c</fullName>
+    <inlineHelpText>Total number of students who applied or were shortlisted for this drive.</inlineHelpText>
+    <label>Applicants</label>
+    <summaryForeignKey>Drive_Application__c.Placement_Drive__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

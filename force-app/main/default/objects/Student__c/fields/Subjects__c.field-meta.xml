@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subjects__c</fullName>
+    <label>Subjects</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Maths</fullName>
+                <default>false</default>
+                <label>Maths</label>
+            </value>
+            <value>
+                <fullName>physics</fullName>
+                <default>false</default>
+                <label>physics</label>
+            </value>
+            <value>
+                <fullName>chem</fullName>
+                <default>false</default>
+                <label>chem</label>
+            </value>
+            <value>
+                <fullName>c lang</fullName>
+                <default>false</default>
+                <label>c lang</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

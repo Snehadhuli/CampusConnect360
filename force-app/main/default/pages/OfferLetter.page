@@ -1,0 +1,99 @@
+<apex:page standardController="Application__c" extensions="OfferLetterExtension" renderAs="pdf" applyBodyTag="false">
+    <head>
+        <style>
+            body { font-family: Arial, sans-serif; font-size: 12px; color: #222; line-height: 1.5; }
+            .header { border-bottom: 2px solid #003366; padding-bottom: 10px; margin-bottom: 20px; }
+            .brand { font-size: 20px; font-weight: bold; color: #003366; }
+            .sub { font-size: 11px; color: #555; }
+            .title { font-size: 16px; font-weight: bold; text-align: center; margin: 16px 0; text-decoration: underline; }
+            table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+            th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+            th { background-color: #f2f5f9; width: 40%; }
+            .error { color: #b00020; font-weight: bold; font-size: 14px; border: 1px solid #b00020; padding: 12px; }
+            .sig { margin-top: 40px; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <div class="brand">CampusConnect 360 — {!app.Programme__r.Campus__r.Name}</div>
+            <div class="sub">Office of Admissions | Official Admission Offer Letter</div>
+        </div>
+
+        <apex:outputPanel rendered="{!NOT(isOffered)}">
+            <div class="error">
+                Offer Letter cannot be generated because the current Application Status is "{!app.Status__c}". 
+                Status must be "Offered".
+            </div>
+        </apex:outputPanel>
+
+        <apex:outputPanel rendered="{!isOffered}">
+            <p>
+                <strong>Date:</strong> <apex:outputText value="{0,date,dd MMMM yyyy}"><apex:param value="{!TODAY()}" /></apex:outputText><br/>
+                <strong>Application No:</strong> {!app.Name}
+            </p>
+
+            <p>
+                <strong>To,</strong><br/>
+                {!app.Applicant__r.Name}<br/>
+                {!app.Applicant__r.MailingStreet}<br/>
+                {!app.Applicant__r.MailingCity}, {!app.Applicant__r.MailingState} {!app.Applicant__r.MailingPostalCode}
+            </p>
+
+            <div class="title">OFFER OF ADMISSION</div>
+
+            <p>
+                Dear {!app.Applicant__r.Name},<br/>
+                Congratulations! We are pleased to offer you provisional admission to the programme detailed below.
+            </p>
+
+            <table>
+                <tr>
+                    <th>Programme</th>
+                    <td>{!app.Programme__r.Name}</td>
+                </tr>
+                <tr>
+                    <th>Campus</th>
+                    <td>{!app.Programme__r.Campus__r.Name}</td>
+                </tr>
+                <tr>
+                    <th>Admission Quota</th>
+                    <td>{!app.Quota__c}</td>
+                </tr>
+                <tr>
+                    <th>Annual Fee</th>
+                    <td>INR <apex:outputText value="{0,number,###,##0.00}"><apex:param value="{!annualFee}" /></apex:outputText></td>
+                </tr>
+                <tr>
+                    <th>Scholarship Amount</th>
+                    <td>INR <apex:outputText value="{0,number,###,##0.00}"><apex:param value="{!scholarshipAmount}" /></apex:outputText></td>
+                </tr>
+                <tr>
+                    <th>Net Payable Fee</th>
+                    <td><strong>INR <apex:outputText value="{0,number,###,##0.00}"><apex:param value="{!netFee}" /></apex:outputText></strong></td>
+                </tr>
+                <tr>
+                    <th>Offer Deadline</th>
+                    <td>
+                        <apex:outputText value="{0,date,dd MMMM yyyy}">
+                            <apex:param value="{!app.Offer_Deadline__c}" />
+                        </apex:outputText>
+                    </td>
+                </tr>
+            </table>
+
+            <p>
+                Please confirm your acceptance and complete the fee payment on or before the Offer Deadline above.
+                Failure to respond by the deadline may result in the seat being released to the next waitlisted candidate.
+            </p>
+
+            <div class="sig">
+                <p>
+                    Sincerely,<br/><br/>
+                    <strong>______________________________</strong><br/>
+                    Head of Admissions<br/>
+                    CampusConnect 360 — {!app.Programme__r.Campus__r.Name}
+                </p>
+            </div>
+        </apex:outputPanel>
+    </body>
+</apex:page>

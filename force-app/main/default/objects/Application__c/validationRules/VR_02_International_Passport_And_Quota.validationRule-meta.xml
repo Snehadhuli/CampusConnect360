@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VR_02_International_Passport_And_Quota</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT($Permission.Bypass_Validation),
+    OR(
+        AND(
+            RecordType.DeveloperName = &quot;International&quot;,
+            OR(
+                ISBLANK(Passport_Number__c),
+                NOT(REGEX(Passport_Number__c, &quot;^[A-Za-z0-9]{8,9}$&quot;))
+            )
+        ),
+        AND(
+            NOT(ISBLANK(TEXT(Applicant__r.MailingCountryCode))),
+            NOT(ISPICKVAL(Applicant__r.MailingCountryCode, &quot;IN&quot;)),
+            NOT(ISPICKVAL(Quota__c, &quot;International&quot;))
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Passport_Number__c</errorDisplayField>
+    <errorMessage>International applications require an 8–9 character alphanumeric Passport Number, and non-India applicants must use the International quota.</errorMessage>
+</ValidationRule>
